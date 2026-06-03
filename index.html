@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitWeb — Your Premium All-in-One Fitness Hub</title>
+    <meta name="description" content="Calculate maintenance calories, BMI, lookup precise food metrics, and find detailed science-based guidelines for weight loss or weight gain.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-active-tab="calories">
+
+    <!-- Ambient glowing backgrounds -->
+    <div class="glow-blob blob-1"></div>
+    <div class="glow-blob blob-2"></div>
+    <div class="glow-blob blob-3"></div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <span class="logo-dot"></span>
+                Fit<span>Web</span>
+            </a>
+            <nav>
+                <ul>
+                    <li>
+                        <button class="nav-tab active" data-target="calories" id="tab-calories">
+                            Calculators
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-tab" data-target="weight-loss" id="tab-weight-loss">
+                            Weight Loss
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-tab" data-target="weight-gain" id="tab-weight-gain">
+                            Weight Gain
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-tab" data-target="exercises" id="tab-exercises">
+                            Exercises for All
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- SECTION A: CALORIES & CALCULATORS -->
+        <section id="calories" class="app-section active">
+            
+            <!-- Hero Banner -->
+            <div class="hero-card">
+                <div class="hero-text">
+                    <h1>Take Control of Your <span>Fitness Journey</span></h1>
+                    <p>Track your nutrition, compute your metabolic rate, and discover personalized plans to sculpt your ideal physique.</p>
+                    <button class="hero-cta-btn" onclick="document.getElementById('tab-weight-loss').click();">
+                        Get Started
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Calculators Grid -->
+            <div class="grid-3">
+
+                <!-- Card 1: Food Nutrient Counter -->
+                <div class="card" id="food-counter-card">
+                    <h2 class="card-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        Food Calorie Counter
+                    </h2>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: -1rem; margin-bottom: 1.25rem;">
+                        Check proteins and calories of popular high-protein food items.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label for="food-select">Select Food Item</label>
+                        <select id="food-select" class="form-control"></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Serving Weight</label>
+                        <div class="food-serving-toggle">
+                            <button type="button" class="btn-toggle" data-serving="50">50g</button>
+                            <button type="button" class="btn-toggle active" data-serving="100">100g</button>
+                            <button type="button" class="btn-toggle" data-serving="200">200g</button>
+                            <button type="button" class="btn-toggle" data-serving="custom">Custom</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="custom-weight-container" style="display: none;">
+                        <label for="custom-weight">Weight (grams)</label>
+                        <input type="number" id="custom-weight" class="form-control" value="100" min="1" max="5000">
+                    </div>
+
+                    <!-- Dynamic Results -->
+                    <div class="nutrient-grid">
+                        <div class="nutrient-card highlight">
+                            <div class="nutrient-value" id="food-calories-display">0kcal</div>
+                            <div class="nutrient-label">Calories</div>
+                        </div>
+                        <div class="nutrient-card">
+                            <div class="nutrient-value" id="food-protein-display">0g</div>
+                            <div class="nutrient-label">Protein</div>
+                        </div>
+                        <div class="nutrient-card">
+                            <div class="nutrient-value" id="food-fat-display">0g</div>
+                            <div class="nutrient-label">Fats</div>
+                        </div>
+                        <div class="nutrient-card">
+                            <div class="nutrient-value" id="food-carbs-display">0g</div>
+                            <div class="nutrient-label">Carbs</div>
+                        </div>
+                    </div>
+                    
+                    <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center; margin-top: 1rem;">
+                        Showing details for <span id="serving-weight-label" style="color: var(--accent-emerald); font-weight:600;">100g</span> serving.
+                    </p>
+                </div>
+
+                <!-- Card 2: BMR/Maintenance Calculator -->
+                <div class="card" id="maintenance-card">
+                    <h2 class="card-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                        Maintenance Calories
+                    </h2>
+                    
+                    <form id="maintenance-form">
+                        <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                            <div class="form-group">
+                                <label for="maint-gender">Gender</label>
+                                <select id="maint-gender" class="form-control">
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="maint-age">Age (Years)</label>
+                                <input type="number" id="maint-age" class="form-control" value="25" min="1" max="120" required>
+                            </div>
+                        </div>
+
+                        <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                            <div class="form-group">
+                                <label for="maint-weight">Weight (kg)</label>
+                                <input type="number" id="maint-weight" class="form-control" value="70" min="1" max="300" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="maint-height">Height (cm)</label>
+                                <input type="number" id="maint-height" class="form-control" value="175" min="50" max="250" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="maint-activity">Physical Activity Level</label>
+                            <select id="maint-activity" class="form-control">
+                                <option value="1.2">Sedentary (Little/No Exercise)</option>
+                                <option value="1.375">Lightly Active (1-3 days/week)</option>
+                                <option value="1.55" selected>Moderately Active (3-5 days/week)</option>
+                                <option value="1.725">Very Active (6-7 days/week)</option>
+                                <option value="1.9">Extra Active (Intense training twice daily)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Calculate Calories
+                        </button>
+                    </form>
+
+                    <div class="calc-result-box" id="maint-result-box">
+                        <div class="result-val" id="maint-val">0 kcal</div>
+                        <div class="result-desc">Your Estimated Daily Maintenance Calories (TDEE).</div>
+                    </div>
+                </div>
+
+                <!-- Card 3: BMI Calculator -->
+                <div class="card" id="bmi-card">
+                    <h2 class="card-title">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--accent-emerald)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v4M12 16h.01"></path></svg>
+                        BMI Calculator
+                    </h2>
+
+                    <form id="bmi-form">
+                        <div class="form-group">
+                            <label for="bmi-weight">Weight (kg)</label>
+                            <input type="number" id="bmi-weight" class="form-control" value="70" min="10" max="300" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bmi-height">Height (cm)</label>
+                            <input type="number" id="bmi-height" class="form-control" value="175" min="50" max="250" required>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="margin-top: 1.9rem;">
+                            Calculate BMI
+                        </button>
+                    </form>
+
+                    <div class="calc-result-box" id="bmi-result-box">
+                        <div class="result-val" id="bmi-val">0.0</div>
+                        <div class="result-desc">Your Body Mass Index (BMI).</div>
+                        <span class="bmi-badge bmi-normal" id="bmi-badge">Normal</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- (More details on calories) section -->
+            <div class="more-details-container">
+                <button class="btn-toggle-details" id="toggle-more-details">
+                    <span>MORE DETAILS</span>
+                    <svg class="chevron-icon" id="details-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                </button>
+                
+                <div class="more-details-content" id="more-details-content" style="display: none;">
+                    
+                    <div class="details-tabs">
+                        <button class="details-tab-btn active" data-panel="panel-common-foods">Common Foods</button>
+                        <button class="details-tab-btn" data-panel="panel-sample-meals">Sample Meal Plans</button>
+                        <button class="details-tab-btn" data-panel="panel-exercise-burn">Exercise Burn</button>
+                        <button class="details-tab-btn" data-panel="panel-food-comps">Food Components</button>
+                    </div>
+
+                    <!-- Panel 1: Calories in Common Foods -->
+                    <div class="details-panel active" id="panel-common-foods">
+                        <div class="table-search-wrapper">
+                            <input type="text" id="food-table-search" class="form-control" placeholder="Search foods... (e.g. apple, chicken, bread)">
+                        </div>
+                        
+                        <div class="responsive-table-wrapper">
+                            <table class="details-table" id="common-foods-table">
+                                <thead>
+                                    <tr>
+                                        <th>Food Item</th>
+                                        <th>Serving Size</th>
+                                        <th>Calories (kcal)</th>
+                                        <th>Energy (kJ)</th>
+                                        <th>Category</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Fruits -->
+                                    <tr data-category="Fruit"><td>Apple</td><td>1 (4 oz.)</td><td>59</td><td>247</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Banana</td><td>1 (6 oz.)</td><td>151</td><td>632</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Grapes</td><td>1 cup</td><td>100</td><td>419</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Orange</td><td>1 (4 oz.)</td><td>53</td><td>222</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Pear</td><td>1 (5 oz.)</td><td>82</td><td>343</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Peach</td><td>1 (6 oz.)</td><td>67</td><td>281</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Pineapple</td><td>1 cup</td><td>82</td><td>343</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Strawberry</td><td>1 cup</td><td>53</td><td>222</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    <tr data-category="Fruit"><td>Watermelon</td><td>1 cup</td><td>50</td><td>209</td><td><span class="badge badge-fruit">Fruit</span></td></tr>
+                                    
+                                    <!-- Vegetables -->
+                                    <tr data-category="Vegetables"><td>Asparagus</td><td>1 cup</td><td>27</td><td>113</td><td><span class="badge badge-veg">Vegetable</span></td></tr>
+                                    <tr data-category="Vegetables"><td>Broccoli</td><td>1 cup</td><td>45</td><td>188</td><td><span class="badge badge-veg">Vegetable</span></td></tr>
+                                    <tr data-category="Vegetables"><td>Carrots</td><td>1 cup</td><td>50</td><td>209</td><td><span class="badge badge-veg">Vegetable</span></td></tr>
+                                    <tr data-category="Vegetables"><td>Cucumber</td><td>4 oz.</td><td>17</td><td>71</td><td><span class="badge badge-veg">Vegetable</span></td></tr>
+                                    <tr data-category="Vegetables"><td>Eggplant</td><td>1 cup</td><td>35</td><td>147</td><td><span class="badge badge-veg">Vegetable</span></td></tr>
+                                    <tr data-category="Vegetables"><td>Lettuce</td><td>1 cup</td><td>5</td><td>21</td><td><span class="badge badge-veg">Vegetable</span></td></tr>
+                                    <tr data-category="Vegetables"><td>Tomato</td><td>1 cup</td><td>22</td><td>92</td><td><span class="badge badge-veg">Vegetable</span></td></tr>
+                                    
+                                    <!-- Proteins -->
+                                    <tr data-category="Proteins"><td>Beef (regular, cooked)</td><td>2 oz.</td><td>142</td><td>595</td><td><span class="badge badge-protein">Protein</span></td></tr>
+                                    <tr data-category="Proteins"><td>Chicken (cooked)</td><td>2 oz.</td><td>136</td><td>569</td><td><span class="badge badge-protein">Protein</span></td></tr>
+                                    <tr data-category="Proteins"><td>Tofu</td><td>4 oz.</td><td>86</td><td>360</td><td><span class="badge badge-protein">Protein</span></td></tr>
+                                    <tr data-category="Proteins"><td>Egg</td><td>1 large</td><td>78</td><td>327</td><td><span class="badge badge-protein">Protein</span></td></tr>
+                                    <tr data-category="Proteins"><td>Fish (Catfish, cooked)</td><td>2 oz.</td><td>136</td><td>569</td><td><span class="badge badge-protein">Protein</span></td></tr>
+                                    <tr data-category="Proteins"><td>Pork (cooked)</td><td>2 oz.</td><td>137</td><td>574</td><td><span class="badge badge-protein">Protein</span></td></tr>
+                                    <tr data-category="Proteins"><td>Shrimp (cooked)</td><td>2 oz.</td><td>56</td><td>234</td><td><span class="badge badge-protein">Protein</span></td></tr>
+                                    
+                                    <!-- Common Meals/Snacks -->
+                                    <tr data-category="Meals/Snacks"><td>Bread (white)</td><td>1 slice (1 oz.)</td><td>75</td><td>314</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Butter</td><td>1 tbsp</td><td>102</td><td>427</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Caesar salad</td><td>3 cups</td><td>481</td><td>2014</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Cheeseburger</td><td>1 sandwich</td><td>285</td><td>1193</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Hamburger</td><td>1 sandwich</td><td>250</td><td>1047</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Dark Chocolate</td><td>1 oz.</td><td>155</td><td>649</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Corn</td><td>1 cup</td><td>132</td><td>553</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Pizza</td><td>1 slice (14")</td><td>285</td><td>1193</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Potato</td><td>6 oz.</td><td>130</td><td>544</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Rice (cooked)</td><td>1 cup</td><td>206</td><td>862</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    <tr data-category="Meals/Snacks"><td>Sandwich (Subway Turkey)</td><td>1 (6")</td><td>200</td><td>837</td><td><span class="badge badge-meal">Meal/Snack</span></td></tr>
+                                    
+                                    <!-- Beverages/Dairy -->
+                                    <tr data-category="Beverages/Dairy"><td>Beer</td><td>1 can</td><td>154</td><td>645</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Coca-Cola Classic</td><td>1 can</td><td>150</td><td>628</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Diet Coke</td><td>1 can</td><td>0</td><td>0</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Milk (1%)</td><td>1 cup</td><td>102</td><td>427</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Milk (2%)</td><td>1 cup</td><td>122</td><td>511</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Milk (Whole)</td><td>1 cup</td><td>146</td><td>611</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Orange Juice</td><td>1 cup</td><td>111</td><td>465</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Apple cider</td><td>1 cup</td><td>117</td><td>490</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Yogurt (low-fat)</td><td>1 cup</td><td>154</td><td>645</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                    <tr data-category="Beverages/Dairy"><td>Yogurt (non-fat)</td><td>1 cup</td><td>110</td><td>461</td><td><span class="badge badge-beverage">Beverage/Dairy</span></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Sample Meal Plans -->
+                    <div class="details-panel" id="panel-sample-meals">
+                        <div class="responsive-table-wrapper">
+                            <table class="details-table flex-table">
+                                <thead>
+                                    <tr>
+                                        <th>Meal Time</th>
+                                        <th>1200 Cal Plan</th>
+                                        <th>1500 Cal Plan</th>
+                                        <th>2000 Cal Plan</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Breakfast</strong></td>
+                                        <td>
+                                            All-bran cereal (125)<br>
+                                            Milk (50)<br>
+                                            Banana (90)
+                                        </td>
+                                        <td>
+                                            Granola (120)<br>
+                                            Greek yogurt (120)<br>
+                                            Blueberries (40)
+                                        </td>
+                                        <td>
+                                            Buttered toast (150)<br>
+                                            Egg (80)<br>
+                                            Banana (90)<br>
+                                            Almonds (170)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Snack 1</strong></td>
+                                        <td>
+                                            Cucumber (30)<br>
+                                            Avocado dip (50)
+                                        </td>
+                                        <td>
+                                            Orange (70)
+                                        </td>
+                                        <td>
+                                            Greek yogurt (120)<br>
+                                            Blueberries (40)
+                                        </td>
+                                    </tr>
+                                    <tr class="table-total-row">
+                                        <td><strong>Subtotal</strong></td>
+                                        <td>345 Calories</td>
+                                        <td>350 Calories</td>
+                                        <td>650 Calories</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lunch</strong></td>
+                                        <td>
+                                            Grilled cheese with tomato (300)<br>
+                                            Salad (50)
+                                        </td>
+                                        <td>
+                                            Chicken and vegetable soup (300)<br>
+                                            Bread (100)
+                                        </td>
+                                        <td>
+                                            Grilled chicken (225)<br>
+                                            Grilled vegetables (125)<br>
+                                            Pasta (185)
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Snack 2</strong></td>
+                                        <td>
+                                            Walnuts (100)
+                                        </td>
+                                        <td>
+                                            Apple (75)<br>
+                                            Peanut butter (75)
+                                        </td>
+                                        <td>
+                                            Hummus (50)<br>
+                                            Baby carrots (35)<br>
+                                            Crackers (65)
+                                        </td>
+                                    </tr>
+                                    <tr class="table-total-row">
+                                        <td><strong>Subtotal</strong></td>
+                                        <td>450 Calories</td>
+                                        <td>550 Calories</td>
+                                        <td>685 Calories</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Dinner</strong></td>
+                                        <td>
+                                            Grilled Chicken (200)<br>
+                                            Brussel sprouts (100)<br>
+                                            Quinoa (105)
+                                        </td>
+                                        <td>
+                                            Steak (375)<br>
+                                            Mashed potatoes (150)<br>
+                                            Asparagus (75)
+                                        </td>
+                                        <td>
+                                            Grilled salmon (225)<br>
+                                            Brown rice (175)<br>
+                                            Green beans (100)<br>
+                                            Walnuts (165)
+                                        </td>
+                                    </tr>
+                                    <tr class="table-total-row">
+                                        <td><strong>Dinner Total</strong></td>
+                                        <td>405 Calories</td>
+                                        <td>600 Calories</td>
+                                        <td>665 Calories</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: Calories Burned from Exercises -->
+                    <div class="details-panel" id="panel-exercise-burn">
+                        <div class="responsive-table-wrapper">
+                            <table class="details-table">
+                                <thead>
+                                    <tr>
+                                        <th>Activity (1 Hour)</th>
+                                        <th>125 lb Person</th>
+                                        <th>155 lb Person</th>
+                                        <th>185 lb Person</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Golf (using cart)</td><td>198 kcal</td><td>246 kcal</td><td>294 kcal</td></tr>
+                                    <tr><td>Walking (3.5 mph)</td><td>215 kcal</td><td>267 kcal</td><td>319 kcal</td></tr>
+                                    <tr><td>Kayaking</td><td>283 kcal</td><td>352 kcal</td><td>420 kcal</td></tr>
+                                    <tr><td>Softball/Baseball</td><td>289 kcal</td><td>359 kcal</td><td>428 kcal</td></tr>
+                                    <tr><td>Swimming (free-style, moderate)</td><td>397 kcal</td><td>492 kcal</td><td>587 kcal</td></tr>
+                                    <tr><td>Tennis (general)</td><td>397 kcal</td><td>492 kcal</td><td>587 kcal</td></tr>
+                                    <tr><td>Running (9 minute mile)</td><td>624 kcal</td><td>773 kcal</td><td>923 kcal</td></tr>
+                                    <tr><td>Bicycling (12-14 mph, moderate)</td><td>454 kcal</td><td>562 kcal</td><td>671 kcal</td></tr>
+                                    <tr><td>Football (general)</td><td>399 kcal</td><td>494 kcal</td><td>588 kcal</td></tr>
+                                    <tr><td>Basketball (general)</td><td>340 kcal</td><td>422 kcal</td><td>503 kcal</td></tr>
+                                    <tr><td>Soccer (general)</td><td>397 kcal</td><td>492 kcal</td><td>587 kcal</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Energy from Common Food Components -->
+                    <div class="details-panel" id="panel-food-comps">
+                        <div class="responsive-table-wrapper">
+                            <table class="details-table">
+                                <thead>
+                                    <tr>
+                                        <th>Food Component</th>
+                                        <th>kJ per gram</th>
+                                        <th>Calorie (kcal) per gram</th>
+                                        <th>kJ per ounce</th>
+                                        <th>Calorie (kcal) per ounce</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>Fat</td><td>37</td><td>8.8</td><td>1,049</td><td>249</td></tr>
+                                    <tr><td>Proteins</td><td>17</td><td>4.1</td><td>482</td><td>116</td></tr>
+                                    <tr><td>Carbohydrates</td><td>17</td><td>4.1</td><td>482</td><td>116</td></tr>
+                                    <tr><td>Fiber</td><td>8</td><td>1.9</td><td>227</td><td>54</td></tr>
+                                    <tr><td>Ethanol (drinking alcohol)</td><td>29</td><td>6.9</td><td>822</td><td>196</td></tr>
+                                    <tr><td>Organic acids</td><td>13</td><td>3.1</td><td>369</td><td>88</td></tr>
+                                    <tr><td>Polyols (sweeteners)</td><td>10</td><td>2.4</td><td>283</td><td>68</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION B: WEIGHT LOSS GUIDE -->
+        <section id="weight-loss" class="app-section">
+            
+            <div class="guide-header weight-loss">
+                <h2>Weight Loss Blueprint</h2>
+                <p>Learn the exact mechanics of fat loss, customize your caloric deficit target, and optimize your nutrition and training.</p>
+            </div>
+
+            <!-- Global State Sync Alert Widget -->
+            <div class="state-widget">
+                <div class="state-widget-text">
+                    Active Sync: Based on your calculated maintenance calories of <span class="state-maint-val">2000 kcal</span>
+                </div>
+                <button class="btn-toggle" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="document.getElementById('tab-calories').click();">Recalculate</button>
+            </div>
+
+            <!-- Downward Split Flow -->
+            <div class="downward-flow weight-loss">
+
+                <!-- Step 1: Calorie Deficit Slider -->
+                <div class="flow-step">
+                    <div class="flow-indicator">01</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            Establish a Caloric Deficit
+                        </h3>
+                        <p>
+                            To lose fat, you must consume fewer calories than your body burns (creating a negative energy balance). A deficit forces your system to metabolize stored adipose tissue (fat) for energy. Safe and sustainable rate of fat loss is <strong>0.5% to 1.0%</strong> of body weight per week.
+                        </p>
+                        
+                        <div class="slider-group">
+                            <label>
+                                <span>Target Daily Calorie Deficit:</span>
+                                <span id="loss-deficit-value" style="color: var(--accent-cyan); font-weight: 700;">500 kcal</span>
+                            </label>
+                            <input type="range" id="loss-deficit-slider" class="custom-slider" min="200" max="1000" step="50" value="500">
+                        </div>
+
+                        <div class="calculator-card-details">
+                            <div>
+                                <div class="calc-detail-val" id="loss-target-calories">1500 kcal</div>
+                                <div class="calc-detail-lbl">Target Daily Intake</div>
+                            </div>
+                            <div>
+                                <div class="calc-detail-val" id="loss-projected-rate">~0.45 kg</div>
+                                <div class="calc-detail-lbl">Est. Loss / Week</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Diet Protocol -->
+                <div class="flow-step">
+                    <div class="flow-indicator">02</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            Nutrition Strategy (High Protein & Fiber)
+                        </h3>
+                        <p>
+                            Prioritize high-satiety foods to prevent hunger while consuming fewer calories. Eating high protein preserves lean muscle tissue (preventing metabolic adaptation) and increases the Thermic Effect of Food (TEF).
+                        </p>
+                        
+                        <div class="diet-list">
+                            <div class="diet-item">
+                                <span class="diet-item-title">Soya Chunks & Tofu</span>
+                                <span class="diet-item-desc">Extremely high protein-to-calorie ratio, offering complex carbs and high dietary fiber to keep you full.</span>
+                            </div>
+                            <div class="diet-item">
+                                <span class="diet-item-title">Chicken Breast & Eggs</span>
+                                <span class="diet-item-desc">Lean complete proteins. Chicken breast is virtually pure protein. Egg whites are a fantastic high-volume option.</span>
+                            </div>
+                            <div class="diet-item">
+                                <span class="diet-item-title">Boiled Potatoes</span>
+                                <span class="diet-item-desc">Scores #1 on the food Satiety Index. Highly filling per calorie. Avoid deep frying.</span>
+                            </div>
+                            <div class="diet-item">
+                                <span class="diet-item-title">Fibrous Greens & Water</span>
+                                <span class="diet-item-desc">Broccoli, cabbage, spinach, and cucumbers add massive food volume with negligible calories.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Exercise Protocol -->
+                <div class="flow-step">
+                    <div class="flow-indicator">03</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            Training Protocol (Preserve Muscle & Burn Energy)
+                        </h3>
+                        <p>
+                            Exercise should be used to signal muscle retention and increase daily caloric burn. Do not rely solely on cardio; lifting weight is essential to look toned and maintain metabolic rate.
+                        </p>
+                        
+                        <div class="exercise-list">
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">Resistance Training (3-4x/week)</span>
+                                <span class="exercise-item-desc">Focus on major compound movements. Lift heavy with high effort to prevent the body from breaking down muscle tissue for energy.</span>
+                            </div>
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">LISS Cardio (Daily walking)</span>
+                                <span class="exercise-item-desc">Aim for 8,000–12,000 steps per day. Low-intensity steady-state cardio burns fat without fatiguing the central nervous system or spiking hunger.</span>
+                            </div>
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">HIIT (1-2x/week)</span>
+                                <span class="exercise-item-desc">High-Intensity Interval Training. Excellent for saving time and improving cardiovascular threshold. Keep sessions to 15-20 minutes.</span>
+                            </div>
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">NEAT (Non-Exercise Activity)</span>
+                                <span class="exercise-item-desc">Fidgeting, standing, cleaning. Fidgeting and general daily movement accounts for up to 15% of your metabolic rate. Keep moving!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Satiety & Lifestyle Details -->
+                <div class="flow-step">
+                    <div class="flow-indicator">04</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4M12 16h.01"></path></svg>
+                            Optimize Satiety & Lifestyle Habits
+                        </h3>
+                        <p>
+                            Fat loss fails when sleep and stress are mismanaged. Sleep deprivation spikes the hormone Ghrelin (which triggers extreme hunger cravings) and decreases Leptin (which signals fullness).
+                        </p>
+                        <ul style="padding-left: 1.5rem; color: var(--text-secondary); font-size: 0.9rem; display: grid; gap: 0.5rem;">
+                            <li>Get 7-8 hours of uninterrupted sleep every single night to regulate metabolic hormones.</li>
+                            <li>Drink a glass of water 15 minutes before meals to naturally fill the stomach lining.</li>
+                            <li>Reduce cortisol (stress hormone) through mindfulness, as high cortisol promotes visceral fat storage.</li>
+                            <li>Track progress using a weekly average weight, as single-day scale fluctuations are mostly water.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION C: WEIGHT GAIN GUIDE -->
+        <section id="weight-gain" class="app-section">
+            
+            <div class="guide-header weight-gain">
+                <h2>Muscle & Weight Gain Blueprint</h2>
+                <p>Learn the principles of progressive overload, customize your surplus calories, and construct a dense mass-building nutrition plan.</p>
+            </div>
+
+            <!-- Global State Sync Alert Widget -->
+            <div class="state-widget" style="border-color: rgba(244, 63, 94, 0.2); background: linear-gradient(135deg, rgba(244, 63, 94, 0.08), rgba(16, 185, 129, 0.08));">
+                <div class="state-widget-text">
+                    Active Sync: Based on your calculated maintenance calories of <span class="state-maint-val" style="color: var(--accent-rose);">2000 kcal</span>
+                </div>
+                <button class="btn-toggle" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="document.getElementById('tab-calories').click();">Recalculate</button>
+            </div>
+
+            <!-- Downward Split Flow -->
+            <div class="downward-flow weight-gain">
+
+                <!-- Step 1: Calorie Surplus Slider -->
+                <div class="flow-step">
+                    <div class="flow-indicator">01</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            Establish a Caloric Surplus
+                        </h3>
+                        <p>
+                            To build muscle or gain weight, your body needs extra energy to synthesize new muscle tissue. A controlled surplus prevents fat accumulation. Aim for a <strong>"Lean Bulk"</strong> (250–500 kcal surplus) for clean muscular gains. Avoid "Dirty Bulking" (1000+ kcal surplus) which leads to excessive fat gain.
+                        </p>
+                        
+                        <div class="slider-group">
+                            <label>
+                                <span>Target Daily Calorie Surplus:</span>
+                                <span id="gain-surplus-value" style="color: var(--accent-rose); font-weight: 700;">350 kcal</span>
+                            </label>
+                            <input type="range" id="gain-surplus-slider" class="custom-slider" min="200" max="800" step="50" value="350">
+                        </div>
+
+                        <div class="calculator-card-details">
+                            <div>
+                                <div class="calc-detail-val" id="gain-target-calories">2350 kcal</div>
+                                <div class="calc-detail-lbl">Target Daily Intake</div>
+                            </div>
+                            <div>
+                                <div class="calc-detail-val" id="gain-projected-rate">~0.32 kg</div>
+                                <div class="calc-detail-lbl">Est. Gain / Week</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Dense Nutrition Protocol -->
+                <div class="flow-step">
+                    <div class="flow-indicator">02</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                            High-Calorie Nutritious Diet
+                        </h3>
+                        <p>
+                            If you have a fast metabolism or low appetite, consume calorie-dense foods that pack massive energy into small, easy-to-digest serving sizes. Incorporate liquid calories to bypass physical fullness.
+                        </p>
+                        
+                        <div class="diet-list">
+                            <div class="diet-item">
+                                <span class="diet-item-title">Paneer & Cheese</span>
+                                <span class="diet-item-desc">Dairy items are loaded with proteins, healthy fats, and high calcium. Cheddar cheese is highly calorie-dense.</span>
+                            </div>
+                            <div class="diet-item">
+                                <span class="diet-item-title">Peanut Butter & Cream</span>
+                                <span class="diet-item-desc">Massive calorie density! Two tablespoons of peanut butter pack ~190 kcal. Heavy cream is perfect to add to shakes.</span>
+                            </div>
+                            <div class="diet-item">
+                                <span class="diet-item-title">White Rice & Potatoes</span>
+                                <span class="diet-item-desc">Easy-to-digest simple and complex carbohydrates. Excellent for glycogen replenishment to power your heavy lifts.</span>
+                            </div>
+                            <div class="diet-item">
+                                <span class="diet-item-title">Fish, Eggs & Whole Milk</span>
+                                <span class="diet-item-desc">Rich in healthy omega-3 fatty acids, amino acids, and vitamin D. Shakes made with whole milk are perfect mass gainers.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Progressive Resistance Protocol -->
+                <div class="flow-step">
+                    <div class="flow-indicator">03</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                            Hypertrophy Strength Routine (Progressive Overload)
+                        </h3>
+                        <p>
+                            Without heavy weightlifting, excess calories will be stored as fat, not muscle. You must force the muscle fibers to adapt by micro-tearing them through intense, progressive load lifting.
+                        </p>
+                        
+                        <div class="exercise-list">
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">Compound Lift Priority</span>
+                                <span class="exercise-item-desc">Squats, Deadlifts, Bench Press, Rows, and Overhead Press recruit the most muscle fibers and trigger testosterone and GH release.</span>
+                            </div>
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">Progressive Overload Concept</span>
+                                <span class="exercise-item-desc">You must do more over time. Add 1 rep, add 1.25kg, or increase total set volume every week to force muscle adaptations.</span>
+                            </div>
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">Lifting Volume (3-5x/week)</span>
+                                <span class="exercise-item-desc">Aim for 10 to 20 total working sets per muscle group per week. Train in the 6–12 rep range for optimal hypertrophy.</span>
+                            </div>
+                            <div class="exercise-item">
+                                <span class="exercise-item-title">Limit Excessive Cardio</span>
+                                <span class="exercise-item-desc">Reduce long-distance cardio sessions as they burn excess energy that could be used for muscle synthesis. Stick to light walks.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4: Muscle Recovery details -->
+                <div class="flow-step">
+                    <div class="flow-indicator">04</div>
+                    <div class="flow-content">
+                        <h3>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 8v4M12 16h.01"></path></svg>
+                            Muscle Synthesis occurs during Rest
+                        </h3>
+                        <p>
+                            Muscles do not grow while you lift weights; they tear. They repair and grow larger while you sleep and rest. Neglecting recovery will lead to central nervous fatigue and muscle wasting.
+                        </p>
+                        <ul style="padding-left: 1.5rem; color: var(--text-secondary); font-size: 0.9rem; display: grid; gap: 0.5rem;">
+                            <li>Get 8-9 hours of deep sleep. Deep sleep is when natural growth hormone (GH) secretion peaks.</li>
+                            <li>Consume 1.6g to 2.2g of protein per kilogram of body weight daily to support repair.</li>
+                            <li>Avoid training the same muscle group two days in a row; give muscle fibers 48 hours to recover fully.</li>
+                            <li>Stay hydrated to maintain muscle cell volumization (muscles are 70% water).</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECTION D: EXERCISES FOR ALL -->
+        <section id="exercises" class="app-section">
+            
+            <div class="guide-header exercises">
+                <h2>EXERCISES FOR ALL</h2>
+                <p>Your master database of movement. Find target regions, execution instructions, and goal-specific rep schemes for every major lift.</p>
+            </div>
+
+            <!-- Categories Selector Tabs -->
+            <div class="details-tabs exercise-tabs">
+                <button class="details-tab-btn active" data-excat="all">All Movements</button>
+                <button class="details-tab-btn" data-excat="chest">Chest (Push)</button>
+                <button class="details-tab-btn" data-excat="back">Back (Pull)</button>
+                <button class="details-tab-btn" data-excat="shoulders">Shoulders</button>
+                <button class="details-tab-btn" data-excat="legs">Legs</button>
+                <button class="details-tab-btn" data-excat="arms">Arms</button>
+                <button class="details-tab-btn" data-excat="core">Core & Abs</button>
+                <button class="details-tab-btn" data-excat="blueprint">Blueprint Tracker</button>
+            </div>
+
+            <!-- Exercises Cards Grid -->
+            <div class="exercises-container" id="exercises-grid">
+                
+                <!-- ====== CHEST EXERCISES ====== -->
+                <div class="exercise-card" data-excategory="chest">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=500&h=300&fit=crop&q=60" alt="Flat Barbell Bench Press" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-protein" style="margin-bottom: 0.5rem; display: inline-block;">Chest / Push</span>
+                        <h3 class="exercise-card-title">Flat Barbell Bench Press</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Overall chest mass, triceps, front shoulders.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Lie flat on a bench, grip the bar slightly wider than shoulder-width, lower it controlled to your mid-chest, and press up powerfully.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 12 reps<br><small>(45–60s rest)</small></span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">4 sets &times; 6–8 reps<br><small>(90–120s rest)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="chest">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=500&h=300&fit=crop&q=60" alt="Incline Dumbbell Press" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-protein" style="margin-bottom: 0.5rem; display: inline-block;">Chest / Push</span>
+                        <h3 class="exercise-card-title">Incline Dumbbell Press</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Upper chest, front shoulders.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Set a bench to a 30-to-45-degree incline. Press dumbbells from chest level straight up, keeping your elbows at a 45-degree angle to your body.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 12–15 reps</span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">4 sets &times; 8–10 reps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="chest">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&h=300&fit=crop&q=60" alt="Cable Chest Flyes" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-protein" style="margin-bottom: 0.5rem; display: inline-block;">Chest / Isolation</span>
+                        <h3 class="exercise-card-title">Cable Chest Flyes</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Inner/outer chest isolation.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Set cables at chest height. Bring your hands together in a wide hugging motion, squeezing your chest at the center.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 12–15 reps <small>(Focus on stretch & squeeze)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== BACK EXERCISES ====== -->
+                <div class="exercise-card" data-excategory="back">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?w=500&h=300&fit=crop&q=60" alt="Conventional Barbell Deadlift" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-meal" style="margin-bottom: 0.5rem; display: inline-block;">Back / Pull</span>
+                        <h3 class="exercise-card-title">Conventional Barbell Deadlift</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Entire posterior chain (Lower back, glutes, hamstrings, traps).</p>
+                        <p class="exercise-meta"><strong>How:</strong> Stand with feet hip-width apart under a barbell. Hinge down, grip the bar, flatten your back, and drive through your legs to stand completely upright.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 8 reps<br><small>(Avoid high-rep fatigue)</small></span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">3–4 sets &times; 5 reps<br><small>(Heavy strength focus)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="back">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?w=500&h=300&fit=crop&q=60" alt="Lat Pulldowns / Pull-Ups" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-meal" style="margin-bottom: 0.5rem; display: inline-block;">Back / Pull</span>
+                        <h3 class="exercise-card-title">Lat Pulldowns / Pull-Ups</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Upper back width (the "V-taper"), biceps.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Pull the bar down to your collarbone while driving your elbows down and back.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 12 reps</span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">4 sets &times; 8–10 reps<br><small>(Weighted pull-ups preferred)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="back">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=500&h=300&fit=crop&q=60" alt="Bent-Over Barbell Rows" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-meal" style="margin-bottom: 0.5rem; display: inline-block;">Back / Thickness</span>
+                        <h3 class="exercise-card-title">Bent-Over Barbell Rows</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Mid-back thickness, lats, rhomboids.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Hinge at your hips to a 45-degree angle with a straight back. Pull the barbell up toward your lower stomach.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 12 reps</span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">4 sets &times; 6–10 reps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== SHOULDER EXERCISES ====== -->
+                <div class="exercise-card" data-excategory="shoulders">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=500&h=300&fit=crop&q=60" alt="Overhead Dumbbell Press" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-beverage" style="margin-bottom: 0.5rem; display: inline-block;">Shoulders / Push</span>
+                        <h3 class="exercise-card-title">Overhead Dumbbell Press</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Front and side deltoids, triceps.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Sit upright on a bench with back support. Press dumbbells from shoulder height directly overhead.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 12–15 reps</span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">4 sets &times; 6–8 reps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="shoulders">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1593079831268-3381b0db4a77?w=500&h=300&fit=crop&q=60" alt="Lateral Raises" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-beverage" style="margin-bottom: 0.5rem; display: inline-block;">Shoulders / Side</span>
+                        <h3 class="exercise-card-title">Lateral Raises</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Side delts (gives the appearance of a broader frame and slimmer waist).</p>
+                        <p class="exercise-meta"><strong>How:</strong> Stand straight and raise dumbbells out to your sides until your arms are parallel to the floor. Keep a slight bend in the elbows.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3–4 sets &times; 12–15 reps <small>(Light weight, high control)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="shoulders">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=500&h=300&fit=crop&q=60" alt="Face Pulls" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-beverage" style="margin-bottom: 0.5rem; display: inline-block;">Shoulders / Rear</span>
+                        <h3 class="exercise-card-title">Face Pulls</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Rear delts, rotator cuff, upper traps (crucial for posture).</p>
+                        <p class="exercise-meta"><strong>How:</strong> Set a cable machine at upper-chest height with a rope attachment. Pull the rope towards your nose, pulling the ends apart.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 15–20 reps <small>(Hold the contraction)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== LEG EXERCISES ====== -->
+                <div class="exercise-card" data-excategory="legs">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=500&h=300&fit=crop&q=60" alt="Barbell Back Squats" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-veg" style="margin-bottom: 0.5rem; display: inline-block;">Legs / Quads</span>
+                        <h3 class="exercise-card-title">Barbell Back Squats</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Quads, glutes, core.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Place the bar on your upper back. Stand shoulder-width apart, sit back and down past parallel, then drive back up.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 12 reps</span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">4 sets &times; 6–10 reps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="legs">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=500&h=300&fit=crop&q=60" alt="Romanian Deadlifts (RDLs)" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-veg" style="margin-bottom: 0.5rem; display: inline-block;">Legs / Hamstrings</span>
+                        <h3 class="exercise-card-title">Romanian Deadlifts (RDLs)</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Hamstrings and glutes.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Hold a barbell or dumbbells. Push your hips straight back with a flat spine, lowering the weight until you feel a deep hamstring stretch.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 12 reps</span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">4 sets &times; 8–10 reps</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="legs">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=500&h=300&fit=crop&q=60" alt="Walking Lunges" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-veg" style="margin-bottom: 0.5rem; display: inline-block;">Legs / Balance</span>
+                        <h3 class="exercise-card-title">Walking Lunges</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Unilateral leg strength, quads, glutes, balance.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Step forward, lowering your hips until your back knee almost touches the ground. Push off your front foot to step into the next stride.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss">
+                                <span class="scheme-label">Weight Loss</span>
+                                <span class="scheme-val">3 sets &times; 15–20 steps total</span>
+                            </div>
+                            <div class="scheme-box gain">
+                                <span class="scheme-label">Weight Gain</span>
+                                <span class="scheme-val">3 sets &times; 10–12 steps<br><small>(Heavy dumbbells)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="legs">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1508215887345-2a68c6902251?w=500&h=300&fit=crop&q=60" alt="Standing Calf Raises" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-veg" style="margin-bottom: 0.5rem; display: inline-block;">Legs / Calves</span>
+                        <h3 class="exercise-card-title">Standing Calf Raises</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Calves.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Stand on an elevated step with your heels hanging off. Drop your heels down for a stretch, then press all the way up onto your toes.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">4 sets &times; 15–20 reps <small>(Hold stretch at bottom)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== ARM EXERCISES ====== -->
+                <div class="exercise-card" data-excategory="arms">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1579758629938-03607ccdbaba?w=500&h=300&fit=crop&q=60" alt="Barbell or EZ-Bar Bicep Curls" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-fruit" style="margin-bottom: 0.5rem; display: inline-block;">Arms / Biceps</span>
+                        <h3 class="exercise-card-title">EZ-Bar Bicep Curls</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Bicep mass.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Hold a bar with an underhand grip. Keep elbows pinned to your sides and curl the bar up toward your shoulders.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 10–12 reps <small>(Full range of motion)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="arms">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?w=500&h=300&fit=crop&q=60" alt="Hammer Curls" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-fruit" style="margin-bottom: 0.5rem; display: inline-block;">Arms / Forearms</span>
+                        <h3 class="exercise-card-title">Hammer Curls</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Forearms and brachialis (adds thickness to the arm).</p>
+                        <p class="exercise-meta"><strong>How:</strong> Hold dumbbells with a neutral grip (palms facing each other) and curl them upward.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 12 reps <small>(Controlled squeeze)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="arms">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=500&h=300&fit=crop&q=60" alt="Tricep Overhead Extension" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-fruit" style="margin-bottom: 0.5rem; display: inline-block;">Arms / Triceps</span>
+                        <h3 class="exercise-card-title">Tricep Overhead Extension</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Long head of the tricep (the largest part of the arm).</p>
+                        <p class="exercise-meta"><strong>How:</strong> Sit down, hold one heavy dumbbell with both hands overhead, lower it behind your head, and press it back up.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 12 reps <small>(Extend elbows fully)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="arms">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1507398941214-572c25f4b1dc?w=500&h=300&fit=crop&q=60" alt="Cable Tricep Pushdowns" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-fruit" style="margin-bottom: 0.5rem; display: inline-block;">Arms / Triceps</span>
+                        <h3 class="exercise-card-title">Cable Tricep Pushdowns</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Lateral/medial heads of the tricep.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Pin your elbows to your ribcage and push a rope or bar attachment straight down to your thighs.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Weight Loss / Gain Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 12–15 reps <small>(Keep shoulders locked)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== CORE & ABS EXERCISES ====== -->
+                <div class="exercise-card" data-excategory="core">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&h=300&fit=crop&q=60" alt="Hanging Leg Raises" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-meal" style="margin-bottom: 0.5rem; display: inline-block;">Core / Abs</span>
+                        <h3 class="exercise-card-title">Hanging Leg Raises</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Lower abs and deep core.</p>
+                        <p class="exercise-meta"><strong>How:</strong> Hang from a pull-up bar and raise your straight legs (or knees) up until they are parallel to the floor.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Goals Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 10–15 reps <small>(Control the swing)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="exercise-card" data-excategory="core">
+                    <img class="exercise-img" src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=500&h=300&fit=crop&q=60" alt="Cable Crunches" loading="lazy">
+                    <div class="exercise-card-content">
+                        <span class="badge badge-meal" style="margin-bottom: 0.5rem; display: inline-block;">Core / Upper Abs</span>
+                        <h3 class="exercise-card-title">Cable Crunches</h3>
+                        <p class="exercise-meta"><strong>Target:</strong> Upper abs (excellent for adding weighted resistance to build abdominal blocks).</p>
+                        <p class="exercise-meta"><strong>How:</strong> Kneel below a cable rope. Hold the rope by your ears and crunch down, bringing your elbows toward your knees by flexing your spine.</p>
+                        <div class="exercise-schemes">
+                            <div class="scheme-box loss" style="grid-column: span 2; border-right: none; text-align: center;">
+                                <span class="scheme-label">Both Goals Scheme</span>
+                                <span class="scheme-val" style="color: var(--accent-emerald);">3 sets &times; 15 reps <small>(Contract abs hard)</small></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ====== BLUEPRINT TRACKER & GOLDEN RULE ====== -->
+            <div id="exercise-blueprint-panel" class="blueprint-section" style="display: none; animation: fadeIn 0.4s ease forwards;">
+                
+                <h3 class="blueprint-heading">📋 Master Blueprint Tracker</h3>
+                <div class="responsive-table-wrapper" style="margin-top: 1.5rem; margin-bottom: 2rem;">
+                    <table class="details-table">
+                        <thead>
+                            <tr>
+                                <th>Exercise Group</th>
+                                <th>Primary Move</th>
+                                <th>Secondary Move</th>
+                                <th>Isolation Finish</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Push Day</strong> (Chest/Shoulders/Triceps)</td>
+                                <td>Barbell Bench Press</td>
+                                <td>Overhead Dumbbell Press</td>
+                                <td>Lateral Raises &amp; Tricep Pushdowns</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Pull Day</strong> (Back/Biceps)</td>
+                                <td>Deadlifts or Rows</td>
+                                <td>Lat Pulldowns</td>
+                                <td>Face Pulls &amp; Bicep Curls</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Leg Day</strong> (Quads/Hams/Calves)</td>
+                                <td>Barbell Back Squats</td>
+                                <td>Romanian Deadlifts</td>
+                                <td>Walking Lunges &amp; Calf Raises</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Golden Rule Card -->
+                <div class="state-widget" style="border-color: rgba(168, 85, 247, 0.3); background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), rgba(16, 185, 129, 0.08)); flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2rem;">
+                    <h4 style="font-family: var(--font-heading); font-size: 1.2rem; font-weight: 700; color: var(--accent-purple);">💡 The Golden Rule to Remember</h4>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0; line-height: 1.6;">
+                        <strong>For Weight Loss:</strong> Perform these exercises with shorter rest periods <strong>(45–60 seconds)</strong>. Pair this activity with a <strong>Calorie Deficit</strong> (eating fewer calories than your body burns each day).
+                    </p>
+                    <p style="color: var(--text-secondary); font-size: 0.95rem; margin: 0; line-height: 1.6;">
+                        <strong>For Weight Gain/Muscle:</strong> Perform these exercises using heavier weights and longer rest intervals <strong>(90–120 seconds)</strong> to allow full neuromuscular recovery between sets. Pair this with a <strong>Calorie Surplus</strong> (eating more calories than your body burns) and high protein intake.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Quote Section -->
+    <footer>
+        <div class="footer-content">
+            <div class="quote-container">
+                <span class="quote-icon">“</span>
+                <p class="quote-text" id="quote-text">Loading motivation...</p>
+                <p class="quote-author" id="quote-author">FitWeb Crew</p>
+            </div>
+            <button class="btn-toggle" id="new-quote-btn" style="margin: 0 auto; display: inline-block;">
+                Get New Quote
+            </button>
+            <div class="footer-bottom">
+                <p>&copy; 2026 FitWeb. Built for ultimate performance and lifestyle design.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
